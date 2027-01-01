@@ -1,0 +1,6 @@
+dist
+.workflow-data
+.workflow-vitest
+.turbo
+.swc
+*.md

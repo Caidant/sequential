@@ -1,0 +1,23 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "declaration": true,
+        "declarationMap": false,
+        "sourceMap": true,
+        "rewriteRelativeImportExtensions": true,
+        "outDir": "./dist"
+    },
+    // Node.js only loads relative imports with their file extension, tsc doesn't add it
+    "tsc-alias": {
+        "resolveFullPaths": true
+    },
+    "exclude": [
+        "node_modules",
+        "dist",
+        "**/*.test.ts",
+        "test",
+        "vitest.config.ts",
+        "oxlint.config.ts"
+    ]
+}

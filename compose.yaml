@@ -1,0 +1,35 @@
+services:
+    postgres:
+        image: postgres:17
+        environment:
+            POSTGRES_PASSWORD: change-me
+        ports:
+            - "127.0.0.1:5432:5432"
+        healthcheck:
+            test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+            interval: 1s
+            timeout: 3s
+            retries: 30
+    redis:
+        image: redis:7
+        ports:
+            - "127.0.0.1:6379:6379"
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 1s
+            timeout: 3s
+            retries: 30
+    # for archived events and files. SeaweedFS, as MinIO no longer publishes images
+    s3:
+        image: chrislusf/seaweedfs:4.59
+        command: ["mini", "-dir=/data", "-bucket=sequential", "-admin.ui=false", "-webdav=false"]
+        environment:
+            AWS_ACCESS_KEY_ID: sequential
+            AWS_SECRET_ACCESS_KEY: change-me
+        ports:
+            - "127.0.0.1:9000:8333"
+        healthcheck:
+            test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8333/healthz"]
+            interval: 1s
+            timeout: 3s
+            retries: 60

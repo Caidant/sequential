@@ -1,0 +1,28 @@
+{
+    "pages": [
+        "---Start---",
+        "index",
+        "how-it-works",
+        "installation",
+        "configuration",
+        "best-practices",
+        "security",
+        "---Schema---",
+        "events",
+        "projections",
+        "queries",
+        "permissions",
+        "---Using it---",
+        "publishing",
+        "reading",
+        "history",
+        "react",
+        "files",
+        "gdpr",
+        "---Running it---",
+        "deploying",
+        "archiving",
+        "operations",
+        "without-nextjs"
+    ]
+}
