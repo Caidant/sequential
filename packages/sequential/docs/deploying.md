@@ -26,6 +26,19 @@ Workflow SDK otherwise assumes it runs on Vercel.
 `sq.schema.deploy(eventWebhookUrl, applyEvents)`, `sq.schema.promote(deploymentId)` and
 `sq.schema.rollback(deploymentId)`.
 
+## Vercel Deployment Protection
+
+Protected deployments need [Protection Bypass for Automation](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation)
+to be enabled in the project. The event webhook then sends the secret by itself, from
+`VERCEL_AUTOMATION_BYPASS_SECRET`, and fails on a redirect instead of following it. Your own calls of the routes, as
+above, need the header:
+
+```bash
+curl -fsS -X POST -H "$auth" -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" "$URL/.well-known/sequential/deploy"
+```
+
+All deployments need the current secret: after regenerating it, redeploy them.
+
 ## Changing the schema
 
 What a change needs, before it is deployed like any other:

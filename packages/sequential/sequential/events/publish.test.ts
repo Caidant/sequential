@@ -218,6 +218,25 @@ describe("publishEvent", () => {
         await expect(deployNext()).resolves.toBeUndefined();
     });
 
+    it("passes the protection of a Vercel deployment, without following redirects with it", async () => {
+        vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "bypass-secret");
+        await deployOther(true);
+        await publish("a");
+
+        const init = receiver.mock.calls[0]![1];
+        expect(new Headers(init.headers).get("x-vercel-protection-bypass")).toBe("bypass-secret");
+        expect(init.redirect).toBe("error");
+    });
+
+    it("sends no bypass header where Vercel set no secret", async () => {
+        vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "");
+        await deployOther(true);
+        await publish("a");
+
+        const init = receiver.mock.calls[0]![1];
+        expect(new Headers(init.headers).has("x-vercel-protection-bypass")).toBe(false);
+    });
+
     it("rejects webhooks without the secret", async () => {
         const response = await handleEventWebhook(
             otherSchema,

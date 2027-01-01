@@ -1,6 +1,6 @@
 {
     "name": "@caidant/sequential",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "Apache-2.0",
     "description": "Event sourcing with projections on Postgres, with permissions, live updates and React hooks",
     "repository": {

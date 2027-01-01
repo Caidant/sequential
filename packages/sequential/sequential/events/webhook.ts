@@ -81,12 +81,17 @@ export async function sendWebhooks(
 }
 
 async function send(url: string, payload: WebhookPayload) {
+    const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
     const response = await fetch(url, {
         method: "POST",
         headers: {
             authorization: `Bearer ${webhookSecret()}`,
             "content-type": "application/json",
+            // a deployment protected by Vercel lets the request through with it
+            ...(bypass && { "x-vercel-protection-bypass": bypass }),
         },
+        // unlike `authorization`, `fetch` would take the secret along to wherever a redirect leads
+        redirect: bypass ? "error" : "follow",
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
