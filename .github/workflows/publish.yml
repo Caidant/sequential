@@ -1,0 +1,150 @@
+# Publishes a package to npmjs.com and creates a GitHub release with the changelog section
+# of the version as its notes. The tag decides which package:
+#
+#   v1.2.3       packages/sequential   @caidant/sequential
+#   auth-v1.2.3  packages/auth         @caidant/sequential-auth
+#
+# To release version 1.2.3 of a package:
+#   1. Set the `version` in its package.json to 1.2.3, remove `(unreleased)` from the 1.2.3 section
+#      in its CHANGELOG.md, commit and push
+#   2. Push the tag, e.g. for auth: git tag -m auth-v1.2.3 auth-v1.2.3 && git push origin auth-v1.2.3
+# The workflow fails if the tag, the package.json and the changelog don't match. A version of auth
+# can only be released once a version of sequential which its peer dependency accepts is published.
+#
+# It publishes with trusted publishing, so there is no npm token. Both packages on npmjs.com trust
+# this repository and workflow file.
+name: Publish
+
+on:
+    push:
+        tags: ["v*", "auth-v*"]
+
+concurrency:
+    group: publish-${{ startsWith(github.ref_name, 'auth-') && 'auth' || 'sequential' }}
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            id-token: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+              with:
+                  node-version: 24
+                  cache: pnpm
+                  registry-url: https://registry.npmjs.org
+
+            - name: Check tag, version and changelog
+              run: |
+                  case "$GITHUB_REF_NAME" in
+                      auth-v*) directory=packages/auth; version="${GITHUB_REF_NAME#auth-v}" ;;
+                      v*)      directory=packages/sequential; version="${GITHUB_REF_NAME#v}" ;;
+                  esac
+                  echo "VERSION=$version" >> "$GITHUB_ENV"
+                  echo "DIRECTORY=$directory" >> "$GITHUB_ENV"
+
+                  package=$(node -p "require('./$directory/package.json').version")
+                  if [ "$package" != "$version" ]; then
+                      echo "::error::The tag is $GITHUB_REF_NAME, but the version in $directory/package.json is $package"
+                      exit 1
+                  fi
+
+                  # The section of the version, with an ATX (# 1.0.0) or setext (1.0.0 + ===) heading
+                  awk -v version="$version" '
+                      function flush() { if (held) { if (found) print prev; held = 0 } }
+                      /^=+[ \t]*$/ && held && prev ~ /^[0-9]+\./ {
+                          split(prev, words, " "); found = (words[1] == version)
+                          if (found) heading = prev
+                          held = 0; next
+                      }
+                      /^# [0-9]+\./ {
+                          flush(); found = ($2 == version)
+                          if (found) heading = $0
+                          next
+                      }
+                      { flush(); prev = $0; held = 1 }
+                      END { flush(); print heading > "/dev/stderr" }
+                  ' "$directory/CHANGELOG.md" > "$RUNNER_TEMP/notes.md" 2> "$RUNNER_TEMP/heading"
+
+                  heading=$(cat "$RUNNER_TEMP/heading")
+                  if [ -z "$heading" ]; then
+                      echo "::error::CHANGELOG.md has no section for version $version"
+                      exit 1
+                  fi
+                  if [[ "$heading" == *"(unreleased)"* ]]; then
+                      echo "::error::Version $version is still marked as (unreleased) in CHANGELOG.md"
+                      exit 1
+                  fi
+                  if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+                      echo "::error::The CHANGELOG.md section for version $version is empty"
+                      exit 1
+                  fi
+
+            - run: pnpm install --frozen-lockfile
+
+            - run: docker compose up -d --wait
+
+            # also builds the packages of the workspace which it depends on
+            - run: pnpm turbo run lint test build --filter="./$DIRECTORY" --concurrency=1
+
+            - name: Check that the peer dependency is published
+              if: env.DIRECTORY == 'packages/auth'
+              run: |
+                  range=$(node -p 'require("./packages/auth/package.json").peerDependencies["@caidant/sequential"]')
+                  if [ -z "$(npm view "@caidant/sequential@$range" version 2> /dev/null)" ]; then
+                      echo "::error::No published version of @caidant/sequential matches $range. Release sequential first"
+                      exit 1
+                  fi
+
+            - name: Publish to npmjs.com
+              working-directory: ${{ env.DIRECTORY }}
+              run: |
+                  name=$(node -p 'require("./package.json").name')
+                  # A previous run may have published the package and failed to create the release
+                  if npm view "$name@$VERSION" version 2> /dev/null | grep -qxF "$VERSION"; then
+                      echo "::notice::$name@$VERSION is already published"
+                      exit 0
+                  fi
+
+                  # only resolvable inside of the workspace
+                  npm pkg delete "devDependencies.@caidant/sequential"
+
+                  tag=latest
+                  [[ "$VERSION" == *-* ]] && tag=next
+                  npm publish --ignore-scripts --tag "$tag"
+
+            - name: Create the GitHub release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  release="$GITHUB_REF_NAME"
+                  if gh release view "$release" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+                      echo "::notice::The release $release already exists"
+                      exit 0
+                  fi
+
+                  title="$release"
+                  flags=()
+                  [[ "$VERSION" == *-* ]] && flags+=(--prerelease)
+                  if [ "$DIRECTORY" = packages/auth ]; then
+                      title="Auth v$VERSION"
+                      # "latest" of the repository stays the framework
+                      flags+=(--latest=false)
+                  fi
+                  gh release create "$release" \
+                      --repo "$GITHUB_REPOSITORY" \
+                      --verify-tag \
+                      --title "$title" \
+                      --notes-file "$RUNNER_TEMP/notes.md" \
+                      "${flags[@]}"

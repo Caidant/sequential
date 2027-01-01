@@ -1,0 +1,79 @@
+{
+    "name": "@caidant/sequential",
+    "version": "0.2.1",
+    "license": "Apache-2.0",
+    "description": "Event sourcing with projections on Postgres, with permissions, live updates and React hooks",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Caidant/sequential.git",
+        "directory": "packages/sequential"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "docs",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "default": "./dist/index.js"
+        },
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "import": "./dist/*.js",
+            "default": "./dist/*.js"
+        }
+    },
+    "scripts": {
+        "lint": "tsc --noEmit && oxlint --deny-warnings && prettier --check .",
+        "format": "oxlint --fix --deny-warnings && prettier --write .",
+        "test": "vitest run",
+        "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json"
+    },
+    "dependencies": {
+        "@upstash/redis": "^1.41.1",
+        "@vercel/functions": "^4.0.3",
+        "aws4fetch": "^1.0.20",
+        "jose": "^6.3.1",
+        "pg": "^8.23.1",
+        "redis": "^6.4.0",
+        "workflow": "^5.13.2",
+        "xxhash-wasm": "^1.1.0"
+    },
+    "devDependencies": {
+        "@caidant/oxlint-config": "^1.0.0",
+        "@caidant/prettier": "^1.0.0",
+        "@caidant/ts-config": "^1.0.0",
+        "@types/node": "^26.6.12",
+        "@types/pg": "^8.23.1",
+        "@types/react": "^19.3.4",
+        "@types/react-test-renderer": "^19.3.1",
+        "@workflow/vitest": "^5.0.28",
+        "next": "^16.5.3",
+        "oxlint": "^1.100.0",
+        "prettier": "^3.10.3",
+        "react": "^19.3.1",
+        "react-test-renderer": "^19.3.1",
+        "tsc-alias": "^1.9.12",
+        "typescript": "^7.1.2",
+        "vite-tsconfig-paths": "^6.1.1",
+        "vitest": "^5.1.2"
+    },
+    "prettier": "@caidant/prettier",
+    "peerDependencies": {
+        "react": "^19.0.0"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        }
+    }
+}

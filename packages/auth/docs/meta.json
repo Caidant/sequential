@@ -1,0 +1,24 @@
+{
+    "pages": [
+        "---Start---",
+        "index",
+        "installation",
+        "configuration",
+        "best-practices",
+        "security",
+        "---Logging in---",
+        "sessions",
+        "registration",
+        "two-factor",
+        "sso",
+        "---Managing users---",
+        "tenants",
+        "users",
+        "roles",
+        "personal-data",
+        "---Building the UI---",
+        "react",
+        "emails",
+        "http-api"
+    ]
+}

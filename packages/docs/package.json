@@ -1,0 +1,40 @@
+{
+    "name": "@sequential/docs",
+    "version": "0.0.0",
+    "private": true,
+    "license": "Apache-2.0",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next typegen && tsc --noEmit && oxlint --deny-warnings && prettier --check .",
+        "format": "oxlint --fix --deny-warnings && prettier --write ."
+    },
+    "dependencies": {
+        "cn": "^0.5.2",
+        "fumadocs-core": "17.0.1",
+        "fumadocs-mdx": "16.1.4",
+        "fumadocs-ui": "17.0.1",
+        "next": "16.5.3",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "zod": "4.6.7"
+    },
+    "devDependencies": {
+        "@caidant/oxlint-config": "^1.0.0",
+        "@caidant/prettier": "^1.0.0",
+        "@caidant/ts-config": "^1.0.0",
+        "@tailwindcss/postcss": "^4.3.5",
+        "@types/mdx": "^2.0.14",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "oxlint": "^1.100.0",
+        "postcss": "^8.5.35",
+        "prettier": "^3.10.3",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^7.1.2"
+    },
+    "type": "module",
+    "prettier": "@caidant/prettier"
+}

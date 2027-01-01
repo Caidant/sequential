@@ -1,0 +1,12 @@
+{
+    // react.json and not library.json: the types of a schema are inferred, which isolatedDeclarations forbids
+    "extends": "@caidant/ts-config/react.json",
+    "compilerOptions": {
+        "incremental": false,
+        "types": ["node"],
+        "paths": { "@/*": ["./*"] }
+    },
+    "include": ["**/*.ts"],
+    // @caidant/oxlint-config has no types
+    "exclude": ["node_modules", "dist", "oxlint.config.ts"]
+}

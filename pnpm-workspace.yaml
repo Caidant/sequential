@@ -1,0 +1,29 @@
+packages:
+  - packages/*
+allowBuilds:
+  '@swc/core': true
+  cbor-extract: true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@caidant/*'
+  - '@next/env@16.5.3'
+  - '@next/swc-darwin-arm64@16.5.3'
+  - '@next/swc-darwin-x64@16.5.3'
+  - '@next/swc-linux-arm64-gnu@16.5.3'
+  - '@next/swc-linux-arm64-musl@16.5.3'
+  - '@next/swc-linux-x64-gnu@16.5.3'
+  - '@next/swc-linux-x64-musl@16.5.3'
+  - '@next/swc-win32-arm64-msvc@16.5.3'
+  - '@next/swc-win32-x64-msvc@16.5.3'
+  - '@turbo/darwin-64@2.11.17'
+  - '@turbo/darwin-arm64@2.11.17'
+  - '@turbo/linux-64@2.11.17'
+  - '@turbo/linux-arm64@2.11.17'
+  - '@turbo/windows-64@2.11.17'
+  - '@turbo/windows-arm64@2.11.17'
+  - '@vercel/cli-config@0.6.1'
+  - '@vercel/cli-exec@2.0.2'
+  - '@vercel/functions@4.0.3'
+  - '@vercel/oidc@6.0.3'
+  - next@16.5.3
+  - turbo@2.11.17
