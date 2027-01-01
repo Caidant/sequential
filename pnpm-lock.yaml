@@ -31,17 +31,17 @@ importers:
         version: 6.4.0
     devDependencies:
       '@caidant/oxlint-config':
-        specifier: ^1.0.0
-        version: 1.0.0(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^1.0.1
+        version: 1.0.1(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       '@caidant/prettier':
-        specifier: ^1.0.0
-        version: 1.0.0(postcss@8.5.35)(prettier@3.10.3)
+        specifier: ^1.0.1
+        version: 1.0.1(postcss@8.5.35)(prettier@3.10.3)
       '@caidant/sequential':
         specifier: workspace:*
         version: link:../sequential
       '@caidant/ts-config':
-        specifier: ^1.0.0
-        version: 1.0.0(typescript@7.1.2)
+        specifier: ^1.0.1
+        version: 1.0.1(typescript@7.1.2)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -86,7 +86,7 @@ importers:
         version: 7.1.2
       vite-tsconfig-paths:
         specifier: ^6.1.1
-        version: 6.1.1(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.1.1(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -122,14 +122,14 @@ importers:
         version: 4.6.7
     devDependencies:
       '@caidant/oxlint-config':
-        specifier: ^1.0.0
-        version: 1.0.0(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^1.0.1
+        version: 1.0.1(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       '@caidant/prettier':
-        specifier: ^1.0.0
-        version: 1.0.0(postcss@8.5.35)(prettier@3.10.3)
+        specifier: ^1.0.1
+        version: 1.0.1(postcss@8.5.35)(prettier@3.10.3)
       '@caidant/ts-config':
-        specifier: ^1.0.0
-        version: 1.0.0(typescript@7.1.2)
+        specifier: ^1.0.1
+        version: 1.0.1(typescript@7.1.2)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -192,14 +192,14 @@ importers:
         version: 1.1.0
     devDependencies:
       '@caidant/oxlint-config':
-        specifier: ^1.0.0
-        version: 1.0.0(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
+        specifier: ^1.0.1
+        version: 1.0.1(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       '@caidant/prettier':
-        specifier: ^1.0.0
-        version: 1.0.0(postcss@8.5.35)(prettier@3.10.3)
+        specifier: ^1.0.1
+        version: 1.0.1(postcss@8.5.35)(prettier@3.10.3)
       '@caidant/ts-config':
-        specifier: ^1.0.0
-        version: 1.0.0(typescript@7.1.2)
+        specifier: ^1.0.1
+        version: 1.0.1(typescript@7.1.2)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -241,7 +241,7 @@ importers:
         version: 7.1.2
       vite-tsconfig-paths:
         specifier: ^6.1.1
-        version: 6.1.1(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.1.1(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -318,18 +318,18 @@ packages:
       '@types/react':
         optional: true
 
-  '@caidant/oxlint-config@1.0.0':
-    resolution: {integrity: sha512-lcBVWsEQfpa+Yi7tD7CcOFYNAmi2FQbNFMBOTSoq12JNR+EhcEx5bI6daVDhxQAEFmQhexBBLYJSX6EHdQgSAw==}
+  '@caidant/oxlint-config@1.0.1':
+    resolution: {integrity: sha512-pwFkZHguXvQ42VRIycqHPJ3ZPKPjZ2IDexoEioLgDJgtagoWsAFsuvBtJGTm50bd/V/a0Yxne0aMHlvqf0t9yQ==}
     peerDependencies:
       oxlint: ^1.100.0
 
-  '@caidant/prettier@1.0.0':
-    resolution: {integrity: sha512-+kO70AAZkef2GT9DrLPFvOsEcmOBPTiebR0ZHvGl8mm+6NJAOtq20QHQK58/4p9fa4rg/6qRp6KQF+i0WRsQfg==}
+  '@caidant/prettier@1.0.1':
+    resolution: {integrity: sha512-PbNZ2uZoVJ1FrjKw0E7+HZos5DhuLsR/lbvvqk/Fglin0EhfbbAOZhwkHkA737m+jgYQV9zq24JRm1IkEM+xNQ==}
     peerDependencies:
       prettier: ^3.10.0
 
-  '@caidant/ts-config@1.0.0':
-    resolution: {integrity: sha512-4XummbbjbLLH1g7ZlK9/lFadop7DEWCzn/scnPgMXQaD9kjKUh6/u4YqfzWfYFiSKvd2IZEuBc7kMbJnskcKog==}
+  '@caidant/ts-config@1.0.1':
+    resolution: {integrity: sha512-uIGiLhRG1yX4dJkE46DsHGTWhj2DhY21SYdVtLc87Q/CYt9qKUjTTtehh1O6BVbL6gd/HYULxc+vkw0QFk1ctA==}
     peerDependencies:
       typescript: ^7.1.0
 
@@ -3776,12 +3776,12 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@caidant/oxlint-config@1.0.0(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
+  '@caidant/oxlint-config@1.0.1(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
       oxlint: 1.100.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint: 7.1.2000
 
-  '@caidant/prettier@1.0.0(postcss@8.5.35)(prettier@3.10.3)':
+  '@caidant/prettier@1.0.1(postcss@8.5.35)(prettier@3.10.3)':
     dependencies:
       '@ianvs/prettier-plugin-sort-imports': 4.7.1(prettier@3.10.3)
       prettier: 3.10.3
@@ -3794,7 +3794,7 @@ snapshots:
       - prettier-plugin-ember-template-tag
       - supports-color
 
-  '@caidant/ts-config@1.0.0(typescript@7.1.2)':
+  '@caidant/ts-config@1.0.1(typescript@7.1.2)':
     dependencies:
       typescript: 7.1.2
 
@@ -6933,7 +6933,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite-tsconfig-paths@6.1.1(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
+  vite-tsconfig-paths@6.1.1(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
       globrex: 0.1.2

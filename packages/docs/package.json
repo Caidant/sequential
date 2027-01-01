@@ -21,9 +21,9 @@
         "zod": "4.6.7"
     },
     "devDependencies": {
-        "@caidant/oxlint-config": "^1.0.0",
-        "@caidant/prettier": "^1.0.0",
-        "@caidant/ts-config": "^1.0.0",
+        "@caidant/oxlint-config": "^1.0.1",
+        "@caidant/prettier": "^1.0.1",
+        "@caidant/ts-config": "^1.0.1",
         "@tailwindcss/postcss": "^4.3.5",
         "@types/mdx": "^2.0.14",
         "@types/node": "^26.6.12",

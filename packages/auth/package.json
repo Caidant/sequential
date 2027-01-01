@@ -61,10 +61,10 @@
         "redis": "^6.4.0"
     },
     "devDependencies": {
-        "@caidant/oxlint-config": "^1.0.0",
-        "@caidant/prettier": "^1.0.0",
+        "@caidant/oxlint-config": "^1.0.1",
+        "@caidant/prettier": "^1.0.1",
         "@caidant/sequential": "workspace:*",
-        "@caidant/ts-config": "^1.0.0",
+        "@caidant/ts-config": "^1.0.1",
         "@types/node": "^26.6.12",
         "@types/pg": "^8.23.1",
         "@types/react": "^19.3.4",
